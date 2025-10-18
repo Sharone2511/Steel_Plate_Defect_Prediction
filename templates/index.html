@@ -1,0 +1,56 @@
+<html>
+<head>
+    <title>Steel Plate Defect Detection</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <br><br><h1>Steel Plate Defect Prediction</h1><br><br>
+    <form action='/predict', method='POST'>
+        X_Minimum:<input type='text' name='X_Minimum' class="form-elements">
+        X_Maximum:<input type='text' name='X_Maximum' class="form-elements">
+        Y_Minimum:<input type='text' name='Y_Minimum' class="form-elements"><br><br>
+        Y_Maximum :<input type='text' name='Y_Maximum' class="form-elements">
+        Pixels_Areas :<input type='text' name='Pixels_Areas' class="form-elements">
+        
+        X_Perimeter :<input type='text' name='X_Perimeter' class="form-elements"><br><br>
+        Y_Perimeter :<input type='text' name='Y_Perimeter' class="form-elements">
+        Sum_of_Luminosity :<input type='text' name='Sum_of_Luminosity' class="form-elements">
+        Minimum_of_Luminosity :<input type='text' name='Minimum_of_Luminosity' class="form-elements"><br><br>
+        Maximum_of_Luminosity :<input type='text' name='Maximum_of_Luminosity' class="form-elements">
+        
+        Length_of_Conveyer :<input type='text' name='Length_of_Conveyer' class="form-elements">
+        TypeOfSteel_A300:<input type='text' name='TypeOfSteel_A300' class="form-elements"><br><br>
+        TypeOfSteel_A400 :<input type='text' name='TypeOfSteel_A400' class="form-elements">
+        Steel_Plate_Thickness :<input type='text' name='Steel_Plate_Thickness' class="form-elements">
+        Edges_Index:<input type='text' name='Edges_Index' class="form-elements"><br><br>
+        
+        Empty_Index :<input type='text' name='Empty_Index' class="form-elements">
+        Square_Index:<input type='text' name='Square_Index' class="form-elements">
+        Outside_X_Index :<input type='text' name='Outside_X_Index' class="form-elements"><br><br>
+        Edges_X_Index:<input type='text' name='Edges_X_Index' class="form-elements">
+        Edges_Y_Index:<input type='text' name='Edges_Y_Index' class="form-elements">
+        
+        Outside_Global_Index:<input type='text' name='Outside_Global_Index' class="form-elements"><br><br>
+        LogOfAreas:<input type='text' name='LogOfAreas' class="form-elements">
+        Log_X_Index:<input type='text' name='Log_X_Index' class="form-elements">
+        Log_Y_Index :<input type='text' name='Log_Y_Index' class="form-elements"><br><br>
+        Orientation_Index :<input type='text' name='Orientation_Index' class="form-elements">
+        
+        Luminosity_Index :<input type='text' name='Luminosity_Index' class="form-elements">
+        SigmoidOfAreas:<input type='text' name='SigmoidOfAreas' class="form-elements"><br><br>
+
+        <input id="Button" type="submit" value="Predict"><br><br><br>
+        <div class="results">
+            Pastry :{% if result_pastry == 0 %} No {% else %} Yes {% endif %}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            Z Scratch :{% if result_z_scratch == 0 %} No {% else %} Yes {% endif %}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            K Scratch :{% if result_k_scratch == 0 %} No {% else %} Yes {% endif %}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            Stains :{% if result_stains == 0 %} No {% else %} Yes {% endif %}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            Dirtiness :{% if result_dirtiness == 0 %} No {% else %} Yes {% endif %}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            Bumps :{% if result_bumps == 0 %} No {% else %} Yes {% endif %}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            Other Faults :{% if result_other_faults == 0 %} No {% else %} Yes {% endif %}
+        </div>
+
+ 
+    </form>
+</body>
+</html>
